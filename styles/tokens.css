@@ -1,0 +1,39 @@
+:root {
+  --color-navy-950: #07142d;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #12345b;
+  --color-blue-600: #1f66e5;
+  --color-blue-50: #eef6ff;
+  --color-green-700: #067552;
+  --color-green-600: #078a63;
+  --color-green-500: #0aa36f;
+  --color-green-100: #dff5ec;
+  --color-green-50: #effbf6;
+  --color-slate-700: #334155;
+  --color-slate-600: #5f6f85;
+  --color-slate-500: #718096;
+  --color-slate-300: #cbd5e1;
+  --color-slate-100: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8fbff;
+  --color-border: #e6edf5;
+  --shadow-sm: 0 8px 22px rgba(11, 31, 58, 0.06);
+  --shadow-md: 0 16px 44px rgba(11, 31, 58, 0.095);
+  --shadow-lg: 0 26px 70px rgba(11, 31, 58, 0.12);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --container: 1320px;
+  --header-height: 72px;
+  --font-body: "Readex Pro", "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --motion-fast: 180ms;
+  --motion-base: 360ms;
+  --motion-slow: 560ms;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-height: 66px;
+  }
+}

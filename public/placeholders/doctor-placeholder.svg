@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">صورة تعريفية رمزية للطبيبة</title>
+  <desc id="desc">رمز طبي بسيط قابل للاستبدال بصورة حقيقية من Sanity</desc>
+  <rect width="640" height="640" rx="80" fill="#f8fbff"/>
+  <circle cx="320" cy="212" r="104" fill="#d7e3ef"/>
+  <path d="M160 548c16-118 78-178 160-178s144 60 160 178" fill="#078a63"/>
+  <path d="M238 430v104M402 430v104M260 504h120" stroke="#fff" stroke-width="28" stroke-linecap="round"/>
+</svg>

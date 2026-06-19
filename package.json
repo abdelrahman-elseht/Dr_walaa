@@ -1,0 +1,41 @@
+{
+  "name": "dr-walaa-clinic-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run typecheck",
+    "test:e2e": "npm run build && playwright test"
+  },
+  "dependencies": {
+    "@portabletext/react": "^3.2.1",
+    "@sanity/image-url": "^1.1.0",
+    "@sanity/vision": "^3.85.1",
+    "@sentry/nextjs": "^8.55.0",
+    "lucide-react": "^0.468.0",
+    "motion": "^11.18.2",
+    "next": "^15.5.19",
+    "next-sanity": "^9.8.22",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sanity": "^3.85.1",
+    "server-only": "^0.0.1",
+    "styled-components": "^6.1.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^20.17.12",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^15.5.19",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3"
+  }
+}

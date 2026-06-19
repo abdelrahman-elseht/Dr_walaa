@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">شهادة ورشة التهوية غير التدخلية</title>
+  <rect width="900" height="640" fill="#fff"/>
+  <rect x="48" y="48" width="804" height="544" rx="28" fill="#effbf6" stroke="#078a63" stroke-width="8"/>
+  <path d="M165 200h570M230 286h440M290 368h320" stroke="#5f6f85" stroke-width="22" stroke-linecap="round"/>
+  <path d="M392 468c35-50 81-50 116 0" fill="none" stroke="#0b1f3a" stroke-width="18" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title">
+  <title id="title">شهادة استشاري أول</title>
+  <rect width="900" height="640" fill="#fff"/>
+  <rect x="42" y="42" width="816" height="556" rx="26" fill="#f8fbff" stroke="#078a63" stroke-width="8"/>
+  <path d="M165 190h570M220 275h460M260 350h380" stroke="#cbd5e1" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="450" cy="470" r="54" fill="#dff5ec" stroke="#078a63" stroke-width="10"/>
+</svg>
