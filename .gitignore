@@ -12,3 +12,4 @@ playwright-report
 *.tsbuildinfo
 *.log
 .DS_Store
+*:Zone.Identifier

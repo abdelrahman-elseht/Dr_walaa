@@ -3,6 +3,7 @@ import { Readex_Pro } from "next/font/google";
 import "@/styles/globals.css";
 import "@/styles/site.css";
 import { Analytics } from "@/components/client/Analytics";
+import { FloatingActions } from "@/components/layout/FloatingActions";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
@@ -29,6 +30,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header site={site} clinic={clinic} />
         <main id="main">{children}</main>
         <Footer site={site} clinic={clinic} />
+        <FloatingActions clinic={clinic} />
         <MobileActionBar clinic={clinic} />
         <Analytics gaId={site.googleAnalyticsId || process.env.NEXT_PUBLIC_GA_ID} />
       </body>

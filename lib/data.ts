@@ -48,10 +48,34 @@ async function fetchOrFallback<T>(
     if (Array.isArray(fallback)) {
       return (Array.isArray(data) && data.length ? data : fallback) as T;
     }
-    return (data || fallback) as T;
+    return mergeWithFallback(data, fallback);
   } catch {
     return fallback;
   }
+}
+
+function mergeWithFallback<T>(data: T | null | undefined, fallback: T): T {
+  if (data === null || data === undefined) {
+    return fallback;
+  }
+
+  if (Array.isArray(fallback)) {
+    return (Array.isArray(data) ? data : fallback) as T;
+  }
+
+  if (isRecord(data) && isRecord(fallback)) {
+    const merged: Record<string, unknown> = { ...fallback };
+    for (const [key, value] of Object.entries(data)) {
+      merged[key] = mergeWithFallback(value, fallback[key]);
+    }
+    return merged as T;
+  }
+
+  return data;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
