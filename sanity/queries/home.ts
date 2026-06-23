@@ -7,7 +7,7 @@ export const imageFields = groq`
 `;
 
 export const siteSettingsQuery = groq`
-  *[_type == "siteSettings"][0]{
+  *[_type == "siteSettings" && _id == "siteSettings"][0]{
     siteName,
     defaultSeoTitle,
     defaultSeoDescription,
@@ -21,7 +21,7 @@ export const siteSettingsQuery = groq`
 `;
 
 export const doctorQuery = groq`
-  *[_type == "doctor"][0]{
+  *[_type == "doctor" && _id == "doctor"][0]{
     name,
     title,
     shortBio,
@@ -37,7 +37,7 @@ export const doctorQuery = groq`
 `;
 
 export const clinicSettingsQuery = groq`
-  *[_type == "clinicSettings"][0]{
+  *[_type == "clinicSettings" && _id == "clinicSettings"][0]{
     clinicName,
     phone,
     phoneHref,
@@ -116,7 +116,7 @@ export const faqsQuery = groq`
 `;
 
 export const articlesQuery = groq`
-  *[_type == "article" && published == true] | order(publishedAt desc, _createdAt desc){
+  *[_type == "article" && published == true] | order(order asc, publishedAt desc, title asc){
     title,
     "slug": slug.current,
     summary,
@@ -129,6 +129,7 @@ export const articlesQuery = groq`
     lastReviewedAt,
     sources,
     faq,
+    order,
     seo
   }
 `;
@@ -168,6 +169,7 @@ export const articleBySlugQuery = groq`
     lastReviewedAt,
     sources,
     faq,
+    order,
     seo
   }
 `;

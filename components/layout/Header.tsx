@@ -1,16 +1,18 @@
+import Image from "next/image";
 import Link from "next/link";
+import logoImage from "@/assets/logo.svg";
 import type { ClinicSettings, SiteSettings } from "@/lib/types";
 import { Icon } from "@/components/ui/Icon";
 import { MobileMenu } from "@/components/client/MobileMenu";
 
 const links = [
-  { href: "/#home", label: "الرئيسية" },
-  { href: "/#about", label: "عن الدكتورة" },
-  { href: "/#hours", label: "المواعيد" },
+  { href: "/#home", label: "الرئيسية", active: true },
+  { href: "/#about", label: "عن الدكتور" },
+  { href: "/#hours", label: "مواعيد العيادة" },
   { href: "/services", label: "الخدمات" },
   { href: "/certificates", label: "الشهادات" },
-  { href: "/articles", label: "المقالات" },
-  { href: "/#location", label: "الموقع" }
+  { href: "/#testimonials", label: "آراء المرضى" },
+  { href: "/#location", label: "الموقع والأسئلة" }
 ];
 
 export function Header({ site, clinic }: { site: SiteSettings; clinic: ClinicSettings }) {
@@ -18,7 +20,9 @@ export function Header({ site, clinic }: { site: SiteSettings; clinic: ClinicSet
     <header className="site-header" id="top">
       <div className="container header-inner">
         <Link aria-label="العودة إلى الصفحة الرئيسية" className="brand" href="/#home">
-          <span className="brand-mark">و</span>
+          <span className="brand-mark" aria-hidden="true">
+            <Image src={logoImage} alt="" width={52} height={36} priority />
+          </span>
           <span className="brand-text">
             <strong>{site.siteName}</strong>
             <span>صدر وحساسية وتنفس</span>
@@ -26,7 +30,7 @@ export function Header({ site, clinic }: { site: SiteSettings; clinic: ClinicSet
         </Link>
         <nav aria-label="التنقل الرئيسي" className="main-nav">
           {links.map((link) => (
-            <Link key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href} aria-current={link.active ? "page" : undefined}>
               {link.label}
             </Link>
           ))}
@@ -34,9 +38,9 @@ export function Header({ site, clinic }: { site: SiteSettings; clinic: ClinicSet
         <div className="header-actions">
           <a className="btn btn--primary btn--nav" href={`tel:${clinic.mobileHref}`}>
             <Icon name="phone" size={18} />
-            احجز الآن
+            احجز موعدك
           </a>
-          <MobileMenu links={links} />
+          <MobileMenu links={links} phoneHref={clinic.mobileHref} />
         </div>
       </div>
     </header>

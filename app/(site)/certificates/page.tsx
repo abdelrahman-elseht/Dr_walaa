@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await getSiteSettings();
   return buildMetadata(site, {
     title: "شهادات واعتمادات د/ ولاء زين العابدين",
-    description: "معرض شهادات واعتمادات د/ ولاء زين العابدين، قابل للإدارة من Sanity CMS."
+
   }, "/certificates");
 }
 

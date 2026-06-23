@@ -34,7 +34,7 @@ export const doctorFallback: Doctor = {
   shortBio:
     "رعاية متخصصة في أمراض الصدر والحساسية والجهاز التنفسي، مع تشخيص دقيق وخطة متابعة تناسب كل حالة.",
   longBio:
-    "تقدم د/ ولاء زين العابدين خدمات الكشف والمتابعة لأمراض الصدر والحساسية والتنفس، مع التركيز على الاستماع الجيد، شرح الخطة العلاجية، واستخدام الفحوصات المناسبة مثل قياس وظائف الرئة عند الحاجة.",
+    "خبرة أكاديمية وعملية في تشخيص وعلاج أمراض الجهاز التنفسي الحادة والمزمنة، مع الاعتماد على وسائل متابعة دقيقة وخطة علاج مناسبة لكل مريض.\n\nالهدف هو تقديم رعاية طبية واضحة ومطمئنة تساعد المريض على التنفس بصورة أفضل وتحسين جودة حياته.",
   experienceYears: 15,
   degree: "دكتوراه الأمراض الصدرية - جامعة القاهرة",
   credentials: [
@@ -83,8 +83,7 @@ export const servicesFallback: Service[] = [
     title: "رسم قلب",
     slug: "ecg",
     summary: "فحص سريع يساعد الطبيب في تقييم الحالة العامة عند الحاجة قبل أو أثناء المتابعة.",
-    body:
-      "يتوفر رسم القلب داخل العيادة كفحص مساعد عند وجود أعراض أو احتياج طبي يحدده الطبيب أثناء الكشف.",
+    body: "يتوفر رسم القلب داخل العيادة كفحص مساعد عند وجود أعراض أو احتياج طبي يحدده الطبيب أثناء الكشف.",
     iconKey: "heart-pulse",
     category: "فحوصات",
     priceMode: "hidden",
@@ -101,8 +100,7 @@ export const servicesFallback: Service[] = [
     title: "جلسات استنشاق",
     slug: "nebulizer-sessions",
     summary: "جلسات تنفسية وفق تقييم الطبيب للحالات التي قد تحتاج دعماً مؤقتاً للتنفس.",
-    body:
-      "تتوفر جلسات الاستنشاق داخل العيادة عند الحاجة، ويتم تحديد نوع الجلسة ومدتها حسب تقييم الحالة.",
+    body: "تتوفر جلسات الاستنشاق داخل العيادة عند الحاجة، ويتم تحديد نوع الجلسة ومدتها حسب تقييم الحالة.",
     iconKey: "activity",
     category: "رعاية تنفسية",
     priceMode: "hidden",
@@ -119,8 +117,7 @@ export const servicesFallback: Service[] = [
     title: "قياس وظائف الرئة",
     slug: "spirometry",
     summary: "قياس يساعد في تقييم كفاءة وسعة الرئة ومتابعة الاستجابة للعلاج.",
-    body:
-      "يساعد قياس وظائف الرئة في تقييم ضيق التنفس والربو وبعض أمراض الجهاز التنفسي، ويستخدم كجزء من الخطة التشخيصية عند الحاجة.",
+    body: "يساعد قياس وظائف الرئة في تقييم ضيق التنفس والربو وبعض أمراض الجهاز التنفسي، ويستخدم كجزء من الخطة التشخيصية عند الحاجة.",
     iconKey: "lungs",
     category: "تشخيص",
     priceMode: "hidden",
@@ -137,38 +134,52 @@ export const servicesFallback: Service[] = [
 
 export const certificatesFallback: Certificate[] = [
   {
-    title: "شهادة استشاري أول",
-    issuingOrganization: "النقابة العامة لأطباء مصر",
-    category: "اعتماد مهني",
-    altText: "شهادة استشاري أول من النقابة العامة لأطباء مصر",
-    image: { url: "/placeholders/certificate-1.svg", alt: "شهادة استشاري أول" },
+    title: "دكتوراه الأمراض الصدرية",
+    issuingOrganization: "كلية الطب، جامعة القاهرة - قصر العيني",
+    category: "درجة علمية",
+    altText: "شهادة دكتوراه الأمراض الصدرية من كلية الطب جامعة القاهرة",
+    image: {
+      url: "/certificates/doctorate-cairo-university.png",
+      alt: "شهادة دكتوراه الأمراض الصدرية من جامعة القاهرة"
+    },
     featured: true,
     order: 1
   },
   {
-    title: "دكتوراه الأمراض الصدرية",
-    issuingOrganization: "جامعة القاهرة",
-    category: "درجة علمية",
-    altText: "شهادة دكتوراه الأمراض الصدرية من جامعة القاهرة",
-    image: { url: "/placeholders/certificate-2.svg", alt: "شهادة دكتوراه الأمراض الصدرية" },
+    title: "استشاري أول",
+    issuingOrganization: "النقابة العامة لأطباء مصر",
+    category: "اعتماد مهني",
+    altText: "شهادة استشاري أول من النقابة العامة لأطباء مصر",
+    image: {
+      url: "/certificates/consultant-egyptian-medical-syndicate.png",
+      alt: "شهادة استشاري أول من النقابة العامة لأطباء مصر"
+    },
     featured: true,
     order: 2
   },
   {
-    title: "ورشة التهوية غير التدخلية",
-    issuingOrganization: "برنامج تدريبي طبي",
-    category: "تدريب",
-    altText: "شهادة ورشة التهوية غير التدخلية",
-    image: { url: "/placeholders/certificate-3.svg", alt: "شهادة ورشة التهوية غير التدخلية" },
+    title: "شهادة تقدير",
+    issuingOrganization: "UNICEF / المجلس القومي للسكان",
+    issueYear: "2021",
+    category: "تقدير",
+    altText: "شهادة تقدير من اليونيسف والمجلس القومي للسكان لعام 2021",
+    image: {
+      url: "/certificates/unicef-appreciation-2021.png",
+      alt: "شهادة تقدير من UNICEF والمجلس القومي للسكان"
+    },
     featured: true,
     order: 3
   },
   {
-    title: "شهادة تقدير",
-    issuingOrganization: "اليونيسف والمجلس القومي للسكان",
-    category: "تقدير",
-    altText: "شهادة تقدير من اليونيسف والمجلس القومي للسكان",
-    image: { url: "/placeholders/certificate-4.svg", alt: "شهادة تقدير" },
+    title: "Noninvasive Ventilation",
+    issuingOrganization: "ورشة تدريبية متخصصة",
+    issueYear: "2018",
+    category: "تدريب",
+    altText: "شهادة ورشة تدريبية متخصصة في التهوية غير التدخلية لعام 2018",
+    image: {
+      url: "/certificates/noninvasive-ventilation-workshop-2018.png",
+      alt: "شهادة ورشة Noninvasive Ventilation لعام 2018"
+    },
     featured: true,
     order: 4
   }
@@ -223,7 +234,8 @@ export const faqsFallback: Faq[] = [
   },
   {
     question: "ما مواعيد العمل؟",
-    answer: "السبت من 1:00 م إلى 4:00 م، ومن الأحد إلى الأربعاء من 5:00 م إلى 9:00 م، والخميس والجمعة مغلق.",
+    answer:
+      "السبت من 1:00 م إلى 4:00 م، ومن الأحد إلى الأربعاء من 5:00 م إلى 9:00 م، والخميس والجمعة مغلق.",
     category: "المواعيد",
     order: 4
   },
@@ -246,8 +258,7 @@ export const articlesFallback: Article[] = [
     title: "متى تحتاج إلى قياس وظائف الرئة؟",
     slug: "when-to-check-lung-function",
     summary: "تعرف على الحالات التي قد يطلب فيها الطبيب قياس كفاءة وسعة الرئة.",
-    body:
-      "قد يطلب الطبيب قياس وظائف الرئة عند وجود ضيق تنفس متكرر، كحة مزمنة، متابعة الربو، أو تقييم الاستجابة للعلاج. لا يغني الفحص عن الكشف الطبي، ويتم تفسيره حسب الأعراض والتاريخ المرضي.",
+    body: "قد يطلب الطبيب قياس وظائف الرئة عند وجود ضيق تنفس متكرر، كحة مزمنة، متابعة الربو، أو تقييم الاستجابة للعلاج. لا يغني الفحص عن الكشف الطبي، ويتم تفسيره حسب الأعراض والتاريخ المرضي.",
     category: "تثقيف صحي",
     author: "فريق العيادة",
     reviewer: "د/ ولاء زين العابدين",
@@ -255,6 +266,7 @@ export const articlesFallback: Article[] = [
     lastReviewedAt: "2026-06-19",
     sources: [],
     faq: [],
+    order: 1,
     seo: {
       title: "متى تحتاج إلى قياس وظائف الرئة؟ | عيادة د/ ولاء",
       description: "معلومات مبسطة عن قياس وظائف الرئة ودوره في تقييم أمراض الصدر والتنفس."

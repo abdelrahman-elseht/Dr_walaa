@@ -32,14 +32,14 @@ export function CertificateLightbox({ certificates, variant = "default" }: { cer
                 alt={certificate.altText}
                 width={900}
                 height={640}
-                sizes="(max-width: 760px) 100vw, 25vw"
+                sizes={variant === "about" ? "(max-width: 760px) 100vw, 34vw" : "(max-width: 760px) 100vw, 25vw"}
               />
             </span>
             <span className="certificate-body">
               <span className="icon-wrap"><Icon name="award" /></span>
               <span className="certificate-text">
                 <strong>{certificate.title}</strong>
-                <span>{certificate.issuingOrganization}</span>
+                <span>{[certificate.issuingOrganization, certificate.issueYear].filter(Boolean).join(" - ")}</span>
               </span>
             </span>
           </button>

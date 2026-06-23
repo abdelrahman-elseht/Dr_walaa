@@ -127,6 +127,7 @@ export type Article = {
   lastReviewedAt: string;
   sources: { title: string; url: string }[];
   faq: Faq[];
+  order: number;
   seo?: SeoFields;
 };
 

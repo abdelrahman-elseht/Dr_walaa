@@ -1,5 +1,13 @@
 import type { StructureResolver } from "sanity/structure";
 
+const repeatableDocuments = [
+  { type: "service", title: "الخدمات" },
+  { type: "certificate", title: "الشهادات" },
+  { type: "testimonial", title: "آراء المرضى" },
+  { type: "faq", title: "الأسئلة الشائعة" },
+  { type: "article", title: "المقالات" }
+];
+
 const singleton = (S: Parameters<StructureResolver>[0], type: string, title: string) =>
   S.listItem()
     .title(title)
@@ -14,7 +22,5 @@ export const structure: StructureResolver = (S) =>
       singleton(S, "doctor", "بيانات الطبيب"),
       singleton(S, "clinicSettings", "بيانات العيادة"),
       S.divider(),
-      ...S.documentTypeListItems().filter(
-        (item) => !["siteSettings", "doctor", "clinicSettings"].includes(item.getId() || "")
-      )
+      ...repeatableDocuments.map(({ type, title }) => S.documentTypeListItem(type).title(title))
     ]);

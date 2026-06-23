@@ -1,28 +1,33 @@
 import Link from "next/link";
 import type { Certificate, Doctor } from "@/lib/types";
 import { CertificateLightbox } from "@/components/client/CertificateLightbox";
-import { SectionHeader } from "@/components/ui/SectionHeader";
+import { Icon } from "@/components/ui/Icon";
 
 export function AboutSection({ doctor, certificates }: { doctor: Doctor; certificates: Certificate[] }) {
+  const aboutParagraphs = doctor.longBio
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
   return (
     <section className="section section--soft" id="about">
       <div className="container">
         <div className="about-card about-card--merged">
           <div className="about-copy about-copy--centered">
-            <SectionHeader eyebrow="عن الدكتورة" title={doctor.name} intro={doctor.title} />
-          </div>
-          <div className="about-body">
-            <p>{doctor.longBio}</p>
-            <ul>
-              {doctor.credentials.map((credential) => (
-                <li key={credential}>{credential}</li>
+            <span className="section-eyebrow">عن الدكتور</span>
+            <h2 className="section-title">{doctor.name}</h2>
+            <p className="about-role">{doctor.title}</p>
+            <div className="about-body">
+              {aboutParagraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
               ))}
-            </ul>
+            </div>
           </div>
           <CertificateLightbox certificates={certificates.slice(0, 4)} variant="about" />
           <div className="certificates-cta-wrap">
             <Link className="btn btn--secondary certificates-all-btn" href="/certificates">
-              شاهد جميع الشهادات
+              <Icon name="award" size={20} />
+              جميع الشهادات
             </Link>
           </div>
         </div>

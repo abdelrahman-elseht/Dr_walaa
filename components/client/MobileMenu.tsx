@@ -4,7 +4,13 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 
-export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
+export function MobileMenu({
+  links,
+  phoneHref
+}: {
+  links: { href: string; label: string; active?: boolean }[];
+  phoneHref: string;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -27,10 +33,23 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
       </button>
       <nav className={open ? "mobile-nav is-open" : "mobile-nav"} aria-label="التنقل على الهاتف">
         {links.map((link) => (
-          <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={link.active ? "page" : undefined}
+            onClick={() => setOpen(false)}
+          >
             {link.label}
           </Link>
         ))}
+        <a
+          className="btn btn--primary mobile-nav-cta"
+          href={`tel:${phoneHref}`}
+          onClick={() => setOpen(false)}
+        >
+          <Icon name="phone" size={18} />
+          احجز موعدك
+        </a>
       </nav>
     </>
   );
